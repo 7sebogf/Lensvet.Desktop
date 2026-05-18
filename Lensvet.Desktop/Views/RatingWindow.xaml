@@ -1,0 +1,78 @@
+﻿<Window x:Class="Lensvet.Desktop.Views.RatingWindow"
+        Icon="/Resources/icon.ico"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Оценка работы сотрудника" Height="580" Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow">
+
+    <Border Background="White" CornerRadius="16" Padding="25">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок -->
+            <TextBlock Grid.Row="0" Text="⭐ Оценка работы сотрудника" FontSize="22" FontWeight="Bold" 
+                       Foreground="#1E3C72" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <!-- Информация о заявке -->
+            <Border Grid.Row="1" Background="#F3F4F6" CornerRadius="12" Padding="15" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock FontWeight="Bold" Foreground="#1E3C72">
+                        <Run Text="Заявка №"/><Run x:Name="RequestIdText" Text=""/>
+                    </TextBlock>
+                    <TextBlock x:Name="AddressText" Text="" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="WorkerNameText" Text="" Margin="0,5,0,0" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Отчет работника -->
+            <TextBlock Grid.Row="2" Text="📋 Отчет сотрудника" FontSize="14" FontWeight="SemiBold" 
+                       Foreground="#4B5563" Margin="0,0,0,8"/>
+            <TextBox x:Name="WorkerReportBox" Grid.Row="3" Height="120" TextWrapping="Wrap" IsReadOnly="True"
+                     Background="#F9FAFB" BorderBrush="#E5E7EB" BorderThickness="1" 
+                     Padding="12" FontSize="13" Margin="0,0,0,20"/>
+
+            <!-- Оценка -->
+            <TextBlock Grid.Row="4" Text="🎯 Оценка работы" FontSize="14" FontWeight="SemiBold" 
+                       Foreground="#4B5563" Margin="0,0,0,8"/>
+            <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+                <Button x:Name="Star1" Content="☆" FontSize="32" Foreground="#FBBF24" 
+                        Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Star_Click" Tag="1"/>
+                <Button x:Name="Star2" Content="☆" FontSize="32" Foreground="#FBBF24" 
+                        Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Star_Click" Tag="2"/>
+                <Button x:Name="Star3" Content="☆" FontSize="32" Foreground="#FBBF24" 
+                        Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Star_Click" Tag="3"/>
+                <Button x:Name="Star4" Content="☆" FontSize="32" Foreground="#FBBF24" 
+                        Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Star_Click" Tag="4"/>
+                <Button x:Name="Star5" Content="☆" FontSize="32" Foreground="#FBBF24" 
+                        Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Star_Click" Tag="5"/>
+            </StackPanel>
+
+            <!-- Комментарий -->
+            <TextBlock Grid.Row="6" Text="💬 Ваш комментарий" FontSize="14" FontWeight="SemiBold" 
+                       Foreground="#4B5563" Margin="0,0,0,8"/>
+            <TextBox x:Name="CommentBox" Grid.Row="7" Height="80" TextWrapping="Wrap" 
+                     BorderBrush="#E5E7EB" BorderThickness="1" Padding="12" FontSize="13"
+                     AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                     Text="Работа выполнена качественно, рекомендую"/>
+
+            <!-- Кнопки -->
+            <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,25,0,0">
+                <Button x:Name="CancelBtn" Content="Отмена" Width="100" Height="38" Margin="0,0,15,0"
+                        Background="#9CA3AF" Foreground="White" FontSize="14" Click="Cancel_Click"/>
+                <Button x:Name="SubmitBtn" Content="✅ Сохранить оценку" Width="160" Height="38"
+                        Background="#10B981" Foreground="White" FontSize="14" IsEnabled="False" Click="Submit_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

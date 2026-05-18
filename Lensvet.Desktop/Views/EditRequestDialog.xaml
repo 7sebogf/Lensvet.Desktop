@@ -1,0 +1,39 @@
+﻿<Window x:Class="Lensvet.Desktop.Views.EditRequestDialog"
+        Icon="/Resources/icon.ico"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование заявки" Height="450" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Редактирование заявки" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <TextBlock Grid.Row="1" Text="Адрес" FontWeight="SemiBold" Margin="0,0,0,5"/>
+        <TextBox x:Name="AddressBox" Grid.Row="2" Height="35" Margin="0,0,0,15"/>
+
+        <TextBlock Grid.Row="3" Text="Описание" FontWeight="SemiBold" Margin="0,0,0,5"/>
+        <TextBox x:Name="DescriptionBox" Grid.Row="4" Height="80" TextWrapping="Wrap" Margin="0,0,0,15"/>
+
+        <TextBlock Grid.Row="4" Text="Приоритет" FontWeight="SemiBold" Margin="0,21,0,-16"/>
+        <ComboBox x:Name="PriorityCombo" Grid.Row="4" Height="35" Margin="0,95,0,-35" SelectedIndex="2">
+            <ComboBoxItem Tag="1">🚨 Аварийный</ComboBoxItem>
+            <ComboBoxItem Tag="2">⚡ Высокий</ComboBoxItem>
+            <ComboBoxItem Tag="3" IsSelected="True">📋 Обычный</ComboBoxItem>
+            <ComboBoxItem Tag="4">📅 Низкий</ComboBoxItem>
+        </ComboBox>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,158,0,-158">
+            <Button Content="Отмена" Width="80" Height="35" Margin="5" Click="Cancel_Click"/>
+            <Button Content="Сохранить" Width="100" Height="35" Margin="5" Background="#4F46E5" Foreground="White" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

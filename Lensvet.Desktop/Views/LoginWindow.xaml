@@ -1,0 +1,41 @@
+﻿<Window x:Class="Lensvet.Desktop.Views.LoginWindow"
+        Icon="/Resources/icon.ico"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ЛЕНСВЕТ - Вход в систему" Height="450" Width="500"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow"
+        MinWidth="500" MinHeight="450"
+        MaxWidth="500" MaxHeight="450">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="🚦 ЛЕНСВЕТ" FontSize="36" FontWeight="Bold" 
+                   HorizontalAlignment="Center" Foreground="#1e3c72" Margin="0,0,0,30"/>
+
+        <Border x:Name="ErrorBorder" Grid.Row="1" Background="#FEE2E2" CornerRadius="8" 
+                Padding="10" Margin="0,0,0,15" Visibility="Collapsed">
+            <TextBlock x:Name="ErrorText" Foreground="#DC2626" TextWrapping="Wrap" TextAlignment="Center"/>
+        </Border>
+
+        <TextBox x:Name="UsernameBox" Grid.Row="2" Height="40" FontSize="14" Padding="10"
+                 Text="dispatcher" Margin="0,0,0,15"/>
+
+        <PasswordBox x:Name="PasswordBox" Grid.Row="3" Height="40" FontSize="14" Padding="10"
+                     Password="123456" Margin="0,0,0,25"/>
+
+        <Button x:Name="LoginButton" Grid.Row="4" Content="Войти в систему" Height="45" FontSize="16" 
+                FontWeight="Bold" Background="#4F46E5" Foreground="White" Click="LoginButton_Click"/>
+
+        <TextBlock Grid.Row="4" Text="Тестовые данные: dispatcher / 123456 | admin / 123456" 
+                   FontSize="11" Foreground="#999" HorizontalAlignment="Center" Margin="0,83,0,-68"/>
+    </Grid>
+</Window>

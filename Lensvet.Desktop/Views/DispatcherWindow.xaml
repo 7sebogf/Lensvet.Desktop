@@ -1,0 +1,448 @@
+﻿<Window x:Class="Lensvet.Desktop.Views.DispatcherWindow"
+        Icon="/Resources/icon.ico"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ЛЕНСВЕТ - Диспетчерская" 
+        Height="750" 
+        Width="1200"
+        WindowStartupLocation="CenterScreen"
+        MinWidth="1000" 
+        MinHeight="650"
+        WindowState="Maximized">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" Background="#1E3C72" Padding="15,10">
+            <Grid>
+                <TextBlock Text="🚦 ЛЕНСВЕТ" 
+                           FontSize="22" 
+                           FontWeight="Bold" 
+                           Foreground="White" 
+                           VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" 
+                            HorizontalAlignment="Right">
+                    <TextBlock x:Name="UserNameText" 
+                               Foreground="White" 
+                               FontSize="14" 
+                               VerticalAlignment="Center" 
+                               Margin="0,0,15,0"/>
+                    <Button x:Name="LogoutBtn" 
+                            Content="Выход" 
+                            Background="#3A5A8A" 
+                            Foreground="White" 
+                            BorderThickness="0" 
+                            Padding="12,8" 
+                            Click="LogoutBtn_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Основное содержимое -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Боковое меню -->
+            <Border Grid.Column="0" 
+        Background="#1E3C72" 
+        CornerRadius="12" 
+        Padding="10,20" Margin="-10,0,10,0">
+                <StackPanel>
+                    <Button x:Name="DashboardBtn" 
+                Content="📊 Главная" 
+                Height="45" 
+                Margin="0,4" 
+                Background="Transparent" 
+                Foreground="White" 
+                Click="DashboardBtn_Click"/>
+                    <Button x:Name="RequestsBtn" 
+                Content="📋 Заявки" 
+                Height="45" 
+                Margin="0,4" 
+                Background="Transparent" 
+                Foreground="White" 
+                Click="RequestsBtn_Click"/>
+                    <Button x:Name="CreateBtn" 
+                Content="➕ Новая заявка" 
+                Height="45" 
+                Margin="0,4" 
+                Background="Transparent" 
+                Foreground="White" 
+                Click="CreateBtn_Click"/>
+                    <Button x:Name="WorkersBtn" 
+                Content="👷 Сотрудники" 
+                Height="45" 
+                Margin="0,4" 
+                Background="Transparent" 
+                Foreground="White" 
+                Click="WorkersBtn_Click"/>
+                    <Button x:Name="ReportsBtn" 
+                Content="📈 Отчеты" 
+                Height="45" 
+                Margin="0,4" 
+                Background="Transparent" 
+                Foreground="White" 
+                Click="ReportsBtn_Click"/>
+
+                    <!-- НОВАЯ КНОПКА -->
+                    <Button x:Name="FeedbackBtn" 
+                Content="⭐ Отзывы" 
+                Height="45" 
+                Margin="0,4" 
+                Background="Transparent" 
+                Foreground="White" 
+                Click="FeedbackBtn_Click"/>
+
+                    <Button x:Name="SettingsBtn" 
+                Content="⚙️ Настройки" 
+                Height="45" 
+                Margin="0,4" 
+                Background="Transparent" 
+                Foreground="White" 
+                Click="SettingsBtn_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Панели -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+
+                    <!-- Дашборд -->
+                    <StackPanel x:Name="DashboardPanel">
+                        <TextBlock Text="Главная" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="#1E3C72" 
+                                   Margin="0,0,0,20"/>
+                        <WrapPanel x:Name="StatsPanel" Margin="0,0,0,20"/>
+                        <TextBlock Text="Последние заявки" 
+                                   FontSize="16" 
+                                   FontWeight="SemiBold" 
+                                   Margin="0,15,0,10"/>
+                        <DataGrid x:Name="RecentGrid" 
+                                  IsReadOnly="True" 
+                                  AutoGenerateColumns="False" 
+                                  Height="300">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="60"/>
+                                <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="280"/>
+                                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="300"/>
+                                <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="100"/>
+                                <DataGridTextColumn Header="Работник" Binding="{Binding AssignedEmployeeName}" Width="150"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+
+                    <!-- Заявки -->
+                    <StackPanel x:Name="RequestsPanel" Visibility="Collapsed">
+                        <TextBlock Text="Все заявки" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="#1E3C72" 
+                                   Margin="0,0,0,20"/>
+
+                        <Border Background="#F9FAFB" 
+                                CornerRadius="10" 
+                                Padding="15" 
+                                Margin="0,0,0,15">
+                            <WrapPanel>
+                                <ComboBox x:Name="FilterStatus" 
+                                          Width="130" 
+                                          Height="35" 
+                                          Margin="0,0,10,0"/>
+                                <ComboBox x:Name="FilterPriority" 
+                                          Width="120" 
+                                          Height="35" 
+                                          Margin="0,0,10,0"/>
+                                <TextBox x:Name="SearchBox" 
+                                         Width="200" 
+                                         Height="35" 
+                                         Margin="0,0,10,0" 
+                                         TextChanged="SearchBox_TextChanged"/>
+                                <Button x:Name="ClearFilterBtn" 
+                                        Content="Сбросить" 
+                                        Width="80" 
+                                        Height="35" 
+                                        Background="#6B7280" 
+                                        Foreground="White" 
+                                        Click="ClearFilter_Click"/>
+                            </WrapPanel>
+                        </Border>
+
+                        <DataGrid x:Name="RequestsGrid" 
+                                  IsReadOnly="True" 
+                                  AutoGenerateColumns="False" 
+                                  Height="350" 
+                                  SelectionChanged="RequestsGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="50"/>
+                                <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="200"/>
+                                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="250"/>
+                                <DataGridTextColumn Header="Приоритет" Binding="{Binding PriorityText}" Width="90"/>
+                                <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="100"/>
+                                <DataGridTextColumn Header="Работник" Binding="{Binding AssignedEmployeeName}" Width="150"/>
+                                <DataGridTextColumn Header="Создана" Binding="{Binding CreatedAt,StringFormat=dd.MM.yyyy}" Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <StackPanel Orientation="Horizontal" 
+                                    HorizontalAlignment="Right" 
+                                    Margin="0,15,0,0">
+                            <Button x:Name="AssignBtn" 
+                                    Content="Назначить" 
+                                    Width="100" 
+                                    Height="35" 
+                                    Margin="5" 
+                                    Background="#4F46E5" 
+                                    Foreground="White" 
+                                    IsEnabled="False" 
+                                    Click="AssignWorker_Click"/>
+                            <Button x:Name="CompleteBtn" 
+                                    Content="Завершить" 
+                                    Width="100" 
+                                    Height="35" 
+                                    Margin="5" 
+                                    Background="#10B981" 
+                                    Foreground="White" 
+                                    IsEnabled="False" 
+                                    Click="CompleteRequest_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Панель создания -->
+                    <StackPanel x:Name="CreatePanel" Visibility="Collapsed" MaxWidth="550">
+
+                        <TextBlock Text="Новая заявка" FontSize="24" FontWeight="Bold" Foreground="#1E3C72" Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Адрес" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <TextBox x:Name="AddressBox" Height="35" Margin="0,0,0,15"/>
+
+                        <TextBlock Text="Описание" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <TextBox x:Name="DescriptionBox" Height="80" TextWrapping="Wrap" Margin="0,0,0,15"/>
+
+                        <TextBlock Text="Приоритет" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="PriorityCombo" Height="35" Margin="0,0,0,20" SelectedIndex="2">
+                            <ComboBoxItem Tag="1">🚨 Аварийный</ComboBoxItem>
+                            <ComboBoxItem Tag="2">⚡ Высокий</ComboBoxItem>
+                            <ComboBoxItem Tag="3" IsSelected="True">📋 Обычный</ComboBoxItem>
+                            <ComboBoxItem Tag="4">📅 Низкий</ComboBoxItem>
+                        </ComboBox>
+
+                        <!-- Тип заявки и район (если нужно) -->
+                        <TextBlock Text="Тип заявки" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="RequestTypeCombo" Height="35" Margin="0,0,0,15"/>
+
+                        <TextBlock Text="Район" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="DistrictCombo" Height="35" Margin="0,0,0,20"/>
+
+                        <!-- ✅ КНОПКА ВНИЗУ -->
+                        <Button x:Name="CreateRequestBtn" 
+            Content="Создать заявку" 
+            Height="45" 
+            Margin="0,15,0,0" 
+            Background="#10B981" 
+            Foreground="White" 
+            FontSize="14" 
+            FontWeight="Bold"
+            Click="CreateRequest_Click"/>
+
+                        <TextBlock x:Name="CreateError" Foreground="#EF4444" Margin="0,10,0,0"/>
+
+                    </StackPanel>
+
+                    <!-- Сотрудники -->
+                    <StackPanel x:Name="WorkersPanel" Visibility="Collapsed">
+                        <TextBlock Text="Сотрудники" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="#1E3C72" 
+                                   Margin="0,0,0,20"/>
+
+                        <DataGrid x:Name="WorkersGrid" 
+                                  IsReadOnly="True" 
+                                  AutoGenerateColumns="False" 
+                                  Height="400" 
+                                  SelectionChanged="WorkersGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                                <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="200"/>
+                                <DataGridTextColumn Header="Должность" Binding="{Binding Position}" Width="150"/>
+                                <DataGridTextColumn Header="Телефон" Binding="{Binding PhoneNumber}" Width="150"/>
+                                <DataGridTextColumn Header="Статус" Binding="{Binding IsAvailable}" Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <StackPanel Orientation="Horizontal" 
+                                    HorizontalAlignment="Right" 
+                                    Margin="0,15,0,0">
+                            <Button x:Name="AddWorkerBtn" 
+                                    Content="+ Добавить" 
+                                    Width="120" 
+                                    Height="35" 
+                                    Margin="5" 
+                                    Background="#10B981" 
+                                    Foreground="White" 
+                                    Click="AddWorker_Click"/>
+                            <Button x:Name="EditWorkerBtn" 
+                                    Content="Редактировать" 
+                                    Width="110" 
+                                    Height="35" 
+                                    Margin="5" 
+                                    Background="#F59E0B" 
+                                    Foreground="White" 
+                                    IsEnabled="False" 
+                                    Click="EditWorker_Click"/>
+                            <Button x:Name="DeleteWorkerBtn" 
+                                    Content="Удалить" 
+                                    Width="110" 
+                                    Height="35" 
+                                    Margin="5" 
+                                    Background="#EF4444" 
+                                    Foreground="White" 
+                                    IsEnabled="False" 
+                                    Click="DeleteWorker_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Отчеты -->
+                    <StackPanel x:Name="ReportsPanel" Visibility="Collapsed">
+                        <TextBlock Text="Отчеты" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="#1E3C72" 
+                                   Margin="0,0,0,20"/>
+
+                        <Border Background="#F9FAFB" 
+                                CornerRadius="10" 
+                                Padding="15" 
+                                Margin="0,0,0,15">
+                            <WrapPanel>
+                                <DatePicker x:Name="StartDate" 
+                                            Width="150" 
+                                            Height="35" 
+                                            Margin="0,0,10,0"/>
+                                <TextBlock Text="—" 
+                                           VerticalAlignment="Center" 
+                                           Margin="0,0,10,0"/>
+                                <DatePicker x:Name="EndDate" 
+                                            Width="150" 
+                                            Height="35" 
+                                            Margin="0,0,10,0"/>
+                                <Button Content="Сформировать" 
+                                        Width="120" 
+                                        Height="35" 
+                                        Margin="10,0,0,0" 
+                                        Background="#4F46E5" 
+                                        Foreground="White" 
+                                        Click="GenerateReport_Click"/>
+                                <Button Content="Экспорт" 
+                                        Width="100" 
+                                        Height="35" 
+                                        Margin="10,0,0,0" 
+                                        Background="#10B981" 
+                                        Foreground="White" 
+                                        Click="ExportReport_Click"/>
+                            </WrapPanel>
+                        </Border>
+
+                        <DataGrid x:Name="ReportGrid" 
+                                  IsReadOnly="True" 
+                                  AutoGenerateColumns="False" 
+                                  Height="400">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="60"/>
+                                <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="250"/>
+                                <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="100"/>
+                                <DataGridTextColumn Header="Работник" Binding="{Binding AssignedEmployeeName}" Width="150"/>
+                                <DataGridTextColumn Header="Создана" Binding="{Binding CreatedAt,StringFormat=dd.MM.yyyy}" Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+
+                    <!-- Настройки -->
+                    <StackPanel x:Name="SettingsPanel" 
+                                Visibility="Collapsed" 
+                                MaxWidth="500">
+                        <TextBlock Text="Настройки" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="#1E3C72" 
+                                   Margin="0,0,0,20"/>
+
+                        <Border Background="White" 
+                                CornerRadius="12" 
+                                BorderBrush="#E5E7EB" 
+                                BorderThickness="1" 
+                                Padding="20">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" 
+                                           Text="Смена пароля" 
+                                           FontSize="16" 
+                                           FontWeight="Bold" 
+                                           Margin="0,0,0,15"/>
+
+                                <TextBlock Grid.Row="1" 
+                                           Text="Текущий пароль" 
+                                           FontWeight="SemiBold" 
+                                           Margin="0,0,0,5"/>
+                                <PasswordBox x:Name="OldPasswordBox" 
+                                             Grid.Row="2" 
+                                             Height="38" 
+                                             Margin="0,0,0,15"/>
+
+                                <TextBlock Grid.Row="3" 
+                                           Text="Новый пароль" 
+                                           FontWeight="SemiBold" 
+                                           Margin="0,0,0,5"/>
+                                <PasswordBox x:Name="NewPasswordBox" 
+                                             Grid.Row="4" 
+                                             Height="38" 
+                                             Margin="0,0,0,15"/>
+
+                                <TextBlock Grid.Row="5" 
+                                           Text="Подтверждение" 
+                                           FontWeight="SemiBold" 
+                                           Margin="0,0,0,5"/>
+                                <PasswordBox x:Name="ConfirmPasswordBox" 
+                                             Grid.Row="6" 
+                                             Height="38" 
+                                             Margin="0,0,0,20"/>
+
+                                <Button Grid.Row="7" 
+                                        Content="Сменить пароль" 
+                                        Height="40" 
+                                        Margin="0,15,0,0" 
+                                        Background="#4F46E5" 
+                                        Foreground="White" 
+                                        Click="ChangePassword_Click"/>
+                                <TextBlock x:Name="SettingsError" 
+                                           Grid.Row="8" 
+                                           Foreground="#EF4444" 
+                                           Margin="0,10,0,0"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

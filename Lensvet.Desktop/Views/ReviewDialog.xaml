@@ -1,0 +1,40 @@
+﻿<Window x:Class="Lensvet.Desktop.Views.ReviewDialog"
+        Icon="/Resources/icon.ico"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Завершение заявки" Height="480" Width="450"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Завершение заявки" FontSize="16" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <TextBlock Grid.Row="1" Text="Отчет работника" FontWeight="SemiBold" Margin="0,0,0,5"/>
+        <TextBox x:Name="WorkerReportBox" Height="100" TextWrapping="Wrap" IsReadOnly="True" 
+                 Background="#F0F0F0" Margin="0,0,0,15"/>
+
+        <TextBlock Grid.Row="2" Text="Оценка работы" FontWeight="SemiBold" Margin="0,0,0,5"/>
+        <ComboBox x:Name="RatingBox" Height="35" Margin="0,0,0,15" SelectedIndex="4">
+            <ComboBoxItem Tag="5">Отлично (5)</ComboBoxItem>
+            <ComboBoxItem Tag="4">Хорошо (4)</ComboBoxItem>
+            <ComboBoxItem Tag="3">Удовлетворительно (3)</ComboBoxItem>
+            <ComboBoxItem Tag="2">Плохо (2)</ComboBoxItem>
+            <ComboBoxItem Tag="1">Очень плохо (1)</ComboBoxItem>
+        </ComboBox>
+
+        <TextBlock Grid.Row="3" Text="Ваш комментарий" FontWeight="SemiBold" Margin="0,0,0,5"/>
+        <TextBox x:Name="CommentBox" Height="80" TextWrapping="Wrap" Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена" Width="80" Height="35" Margin="5" Click="Cancel_Click"/>
+            <Button Content="Завершить" Width="100" Height="35" Margin="5" Background="#10B981" Foreground="White" Click="Complete_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
